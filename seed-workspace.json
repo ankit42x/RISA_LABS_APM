@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "datasetRef": { "kind": "original" },
+  "ops": [],
+  "campaignMeta": {},
+  "settings": { "asOf": null, "attribution": "registration", "projection": "flat" },
+  "team": [
+    { "id": "T01", "name": "Growth APM (you)", "role": "Growth lead" },
+    { "id": "T03", "name": "Meera Iyer", "role": "Ambassadors & college partnerships" },
+    { "id": "T04", "name": "Arjun Verma", "role": "Paid social & organic" },
+    { "id": "T05", "name": "Nisha Rao", "role": "Creators & community" },
+    { "id": "T06", "name": "Dev Malhotra", "role": "Referrals" }
+  ],
+  "tasks": [
+    { "id": "task-s1", "title": "Cap Paid Social at one ₹9.6k posting per fortnight; pause cold-interest ad sets", "owner_id": "T04", "campaign_id": "C02", "due": "2025-03-09", "status": "done", "priority": 1, "source": "rule", "kpi": "opt-out rate < 6%", "rationale": "As of 1 Mar: opt-out 8.0% and programme engagement 24% among people identified 7+ days earlier, against 59–84% engagement for the relationship and organic channels.", "created_at": "2025-03-02", "completed_at": "2025-03-08" },
+    { "id": "task-s2", "title": "Add an 'invite your squad' link to the confirmation email and WhatsApp message", "owner_id": "T06", "campaign_id": "C05", "due": "2025-03-12", "status": "done", "priority": 2, "source": "manual", "kpi": "referred leads per registrant ≥ 0.2", "rationale": "Referrals only started on 12 Feb; put the invite step in the confirmation flow so every registrant can bring friends.", "created_at": "2025-03-05", "completed_at": "2025-03-12" },
+    { "id": "task-s3", "title": "Pilot pay-per-verified-attendee codes with three creators", "owner_id": "T05", "campaign_id": "C03", "due": "2025-03-23", "status": "in_progress", "priority": 1, "source": "rule", "kpi": "projected cost per attendee ≤ 1.3× median", "rationale": "As of 15 Mar: projected cost per attendee 2.2× the portfolio median; confirmation 83%.", "created_at": "2025-03-16" },
+    { "id": "task-s4", "title": "Sign 10 more partner clubs for inter-college prelims", "owner_id": "T03", "campaign_id": "C04", "due": "2025-03-30", "status": "in_progress", "priority": 1, "source": "manual", "kpi": "≥ 20 registrations per club", "rationale": "College Partnerships has the highest engagement (81%) and lowest opt-out (2.3%) as of 15 Mar.", "created_at": "2025-03-16" },
+    { "id": "task-s5", "title": "Recover abandoned registration forms with a one-tap resume link", "owner_id": "T06", "campaign_id": "", "due": "2025-03-25", "status": "todo", "priority": 2, "source": "manual", "kpi": "≥ 20% of open starts complete", "rationale": "254 identified people had started but not finished the form as of 15 Mar.", "created_at": "2025-03-16" },
+    { "id": "task-s6", "title": "WhatsApp T−7 / T−2 / T−0 reminders with QR pass (10% holdout)", "owner_id": "T04", "campaign_id": "", "due": "2025-04-05", "status": "todo", "priority": 1, "source": "manual", "kpi": "show rate treatment vs holdout ≥ +3 pts", "rationale": "Free events lose ~28% of registrants at the median (PheedLoop); the data has no post-confirmation reminder.", "created_at": "2025-03-18" },
+    { "id": "task-s7", "title": "Release the waitlist against forecast no-shows (overbook to capacity)", "owner_id": "T01", "campaign_id": "", "due": "2025-04-08", "status": "todo", "priority": 1, "source": "manual", "kpi": "waitlist converted to confirmed", "rationale": "Waitlisted people never convert unless released.", "created_at": "2025-03-20" },
+    { "id": "task-s8", "title": "Gate plan: offline-capable scanners, 3 lanes and a manual resolution desk", "owner_id": "T01", "campaign_id": "", "due": "2025-04-10", "status": "todo", "priority": 1, "source": "manual", "kpi": "denied/pending ≤ 1% of attempts", "rationale": "Peak-hour arrivals need ≥ 2 lanes at 240 scans/hour; manual entries must not create duplicates.", "created_at": "2025-03-20" },
+    { "id": "task-s9", "title": "Weekly growth review: re-score campaigns against the playbook", "owner_id": "T01", "campaign_id": "", "due": "2025-03-21", "status": "todo", "priority": 2, "source": "manual", "kpi": "every campaign has a scale/keep/change/stop call", "rationale": "Standing review every Friday.", "created_at": "2025-03-14" }
+  ],
+  "decisions": [
+    { "id": "dec-s1", "date": "2025-03-02", "title": "Paid Social moved to 'Change': cap spend, fix targeting", "rationale": "Opt-out 8.1% (> 6% threshold) and engagement 24% (< 45%), measured on people identified 7+ days earlier.", "owner_id": "T04" },
+    { "id": "dec-s2", "date": "2025-03-15", "title": "Revised plan adopted: 3,600 identified / 3,200 registrations / 2,200 visitors, budget ₹3,00,000", "rationale": "Target version 'Attendee revised plan' effective 15 Mar 09:00 (from the targets table).", "owner_id": "T01" },
+    { "id": "dec-s3", "date": "2025-03-16", "title": "Creator flat fees paused; performance codes only", "rationale": "Projected cost per attendee 2.2× median as of 15 Mar.", "owner_id": "T05" }
+  ],
+  "assumptions": {}, "thresholds": {}, "plan": {}, "rice": {}, "chat": []
+}

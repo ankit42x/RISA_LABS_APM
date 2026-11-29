@@ -1,0 +1,6 @@
+{
+  "name": "campusfest-growth-center",
+  "private": true,
+  "description": "Static Growth Center + one serverless AI endpoint (api/chat.js)",
+  "engines": { "node": ">=18" }
+}
