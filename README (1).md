@@ -1,13 +1,14 @@
 # CampusFest Growth Center — Challenge A: Attendee Growth
 
-Growth APM assignment (RISA Labs × IIT Madras). Challenge A: maximise the number of people who actually attend the festival.
+Growth APM assignment (RISA Labs × IIT Madras). 
+
+Challenge A: maximise the number of people who actually attend the festival.
 
 | Deliverable | Where |
 |---|---|
-| 3-slide strategy (download it from the deck as a PDF for submission) | https://claude.ai/artifact/8YBTnjQ8pTzHYCsQNxcxX9 |
-| Working product: analytics dashboard + campaign/task manager + embedded AI analyst | https://claude.ai/artifact/CX1J1tZjqDUqATusXg8u6H |
-| Standalone copy of the product (any static host + one serverless AI endpoint) | `standalone/` in this package |
-| This README | research, assumptions, calculations, sources, framework, setup, tools, tests, limitations |
+| 3-slide strategy (download it from the deck as a PDF for submission) | https://drive.google.com/file/d/1ct3yKzkHIx0iktUYMC6r8O9etMoPV1wX/view?usp=drive_link |
+| Working product: analytics dashboard + campaign/task manager + embedded AI analyst | https://risalabsapm-seven.vercel.app/ |
+| This README | Research, assumptions, calculations, sources, framework, setup, tools, tests, limitations |
 
 **The answer in one paragraph.** CampusFest 2025 reached **2,050 verified unique external visitors** (93% of the 2,200 goal) on **₹2,74,000** — ₹134 per visitor. The data shows why it fell short: two campaigns (Paid Social, Creator Partners) took 55% of the spend but delivered 25% of attendees, at ₹274–337 per attendee against ₹69–108 for relationship channels, and the funnel leaked 575 confirmed no-shows, 88 never-released waitlisted registrants, 60 people stuck at the gate and 275 abandoned forms. For **CampusFest 2027 in Bengaluru** on the same **₹3.0 lakh** budget, the base case is **≈3,000 verified visitors (2,967, +45%)** and the stretch is **3,600 (3,622, +77%)**, with a floor of 2,500. A 4,000-run simulation over the assumption ranges gives P10 2,700 · P50 3,090 · P90 3,600.
 
@@ -252,11 +253,7 @@ Paid Social was flagged from 9 Feb (engagement 24% vs a 45% floor) and Creators 
 - **Plan 2027** — the target model above, live: scenario cards, funnel by channel, levers, bet contributions, capacity check, city facts, audiences, five bets, thresholds, milestones, editable assumptions and allocation, in-app simulation.
 - **Data** — dataset and row counts (raw vs counted), data-health checks, forms to change spend/activity, a registration’s status, add a registration or check-in, add/change a target version; record browser with edit/delete; change log with undo; import a workbook (.xlsx) or CSVs; export the workspace or any table; reset to the original data.
 
-### 8.2 Persistence
-
-On claude.ai the workspace (edits, tasks, decisions, settings, plan assumptions, chat) is saved to the viewer’s private store (`db`, `data/users/<id>/workspace`) and mirrored in the browser. Imported datasets are stored in the browser (IndexedDB) and, gzip-chunked, in the viewer’s private store. Viewers who can’t write to the store (for example, without edit access) keep their changes in their browser; the status chip in the header says which applies. The original data is never modified: edits are an overlay log, so every analytic is recomputed from source rows + edits, and “Reset to original data” or Undo restores it.
-
-### 8.3 The AI Growth Analyst
+### 8.2 The AI Growth Analyst
 
 - **Grounding.** Every request carries an instruction turn with the computed context for the selected date (KPIs vs goals, target versions, projection, every campaign’s metrics, leading indicators and call with reasons, leak pools, alerts, thresholds, assumptions, task summary, team, the list of what the data does *not* contain, definitions, data-health notes) — about 18 KB. Answers that need more go through tools.
 - **Tools (12, executed in the page against the live data):** `get_overview` and `get_campaigns` (any date, either attribution), `query_records` (filters, up to two group-bys, count/distinct/sum/avg/min/max/list over people, a one-row-per-person summary, interactions, registrations with status, status history, check-ins, daily marketing, campaigns, targets — deduplicated and cut at the date), `calculate` (exact arithmetic parser), `get_timeseries`, `compare_periods`, `simulate_budget_shift`, `get_plan_2027`, `list_tasks`, `propose_task`, `propose_task_update`, `get_data_dictionary`.
@@ -265,45 +262,13 @@ On claude.ai the workspace (edits, tasks, decisions, settings, plan assumptions,
 - **Demo workflow** (button in the panel): (1) jumps to 15 Mar 2025 and asks whether we’re on track and the biggest bottleneck → (2) simulates moving ₹20k from Paid Social to College Partnerships → (3) drafts a task for Arjun with the KPI to watch → you confirm → it appears on the Execute board → (4) asks for ticket revenue and average age, which the data cannot answer.
 - **Good test questions:** “How many people attended both days, and how many were walk-ins?” · “Which hour on day 1 had the most first admissions?” · “What share of confirmed people from Paid Social showed up, vs Referrals?” · “Compare new registrations 1–7 Mar vs 8–14 Mar by campaign.” · “What was the cost per attendee for Creators, excluding the post-event credit?” · “Which tasks are overdue?” · “Edit: set Paid Social spend on 10 Mar to ₹50,000 (Data tab), then ask: what is Paid Social’s cost per attendee now?” · “What was the ticket revenue?” (cannot answer).
 
-### 8.4 Architecture
+### 8.3 Architecture
 
 One page (`index.html`, vanilla JS, no framework) + `data/campusfest2025.json` (1.46 MB, column-dictionary encoded) + `data/seed-workspace.json`. `src/engine.js` is a pure analytics module (also run in Node for tests); `src/core.js`, `views.js`, `views2.js`, `copilot.js`, `boot.js` are the UI; `build/build.py` inlines them. Charts are hand-drawn SVG. SheetJS loads only when importing a workbook.
 
 ---
 
-## 9. Setup
-
-**Use it on claude.ai (no setup).** Open the Growth Center link. Both artifacts are private until you share them, so share each one with reviewers. A reviewer must be signed in to claude.ai to use the analyst, which runs on their own account and asks permission the first time. If the analyst or the cloud store isn't available to a viewer, the rest of the page still works and saves in their browser. Put your name on slide 1, then download the deck as a PDF for submission.
-
-**Standalone (public link, no sign-in).** `standalone/` contains the same page, the data, a local copy of SheetJS, `vercel.json` and `api/chat.js`, a serverless function that holds an API key and forwards one model turn at a time. The page runs the tools, so the data stays in the browser except as tool results. The function only accepts the Growth Center’s own 12 tools, and it returns Gemini’s thought signatures with each tool call, which Gemini 3 and later models require.
-
-1. Put the *contents* of `standalone/` at the root of a GitHub repository (so `index.html`, `api/`, `data/`, `vendor/` and `vercel.json` sit at the top).
-2. Import the repository into Vercel (free Hobby plan; framework preset “Other”).
-3. Under Environment Variables, add `GEMINI_API_KEY` (a free key from Google AI Studio; optional `GEMINI_MODEL`, default `gemini-3.5-flash`). Alternatively add `ANTHROPIC_API_KEY` (optional `ANTHROPIC_MODEL`, default `claude-sonnet-5-5`).
-4. Deploy, open the URL and ask the analyst a question. The page finds `api/chat` on its own; persistence is each viewer’s browser (localStorage/IndexedDB).
-
-Anyone with the link can use the analyst on your key, so use a free-tier key with no billing attached and delete it after the evaluation. If an answer fails, the panel shows the provider’s error, and the function log in Vercel has the detail.
-
-**Local.** `cd standalone && python3 -m http.server` serves the dashboard; the analyst needs the deployed endpoint (paste its URL into the analyst panel).
-
-**Rebuild from source.** `python3 build/build.py` writes `dist/` (same page as `standalone/index.html`). Tests need Node 18+, Python 3 with Playwright, and Chrome (`export CHROME=/path/to/chrome`, or install Playwright’s Chromium): `node test/engine.test.js`, `node test/proxy.test.js`, `python3 test/ui_test.py mock`, `python3 test/standalone_test.py`, `python3 test/standalone_gemini_test.py`, `python3 test/import_test.py` (put the workbook at `analysis/Attendee_Dataset.xlsx` or set `DATASET`).
-
-**Re-run the analysis.** In `analysis/`, with pandas and openpyxl, and the workbook at `analysis/Attendee_Dataset.xlsx`: `python3 load.py Attendee_Dataset.xlsx` (caches the sheets), then `python3 reference.py` (independent metrics at 10 dates → `reference.json`, used by the engine test), `python3 final_model.py` (2027 scenarios), `python3 sensitivity.py`, `python3 montecarlo2.py` (20,000-run simulation), `python3 attribution.py` (bet contributions), `python3 check_readme.py` and `python3 check2.py` (the figures quoted in this README). `python3 convert.py Attendee_Dataset.xlsx raw.json && python3 encode.py raw.json ../data/campusfest2025.json` regenerates the app’s data file (identical apart from its conversion timestamp).
-
-### Package contents
-
-| Folder | What |
-|---|---|
-| `standalone/` | Deployable copy: `index.html`, `data/`, `vendor/` (SheetJS), `api/chat.js` (AI endpoint), `vercel.json`, `package.json` |
-| `src/`, `build/` | Source of the page (engine, views, analyst, styles) and the build script that inlines it |
-| `data/` | The dataset converted to JSON (all raw rows) and the seed workspace (team, sample tasks, decisions) |
-| `test/` | Engine parity, UI, import, standalone and endpoint tests |
-| `analysis/` | Python scripts behind every number in the deck and this README |
-| `vendor/` | SheetJS 0.18.5 and its licence |
-
----
-
-## 10. Testing done
+## 9. Testing done
 
 - **Engine vs independent Python reference** (pandas, written separately): identified, registrations, four statuses, spend, visitors, walk-ins, gate failures, abandoned forms, target version/budget and per-campaign identified/registrations/confirmed/attended/spend at 10 dates (before start, launch, mid-Feb, 1/14/15 Mar across the target revision, the eve and both event days, end) — **0 mismatches**.
 - **Plan model parity:** JS downside/base/stretch = 2,514 / 2,967 / 3,622, identical to the Python model; bet contributions identical.
@@ -311,19 +276,17 @@ Anyone with the link can use the analyst on your key, so use a free-tier key wit
 - **Import:** the original `.xlsx` uploaded through the UI reproduces the shipped JSON row for row (0 differences in all 9 tables) and the same KPIs; a `targets.csv` with `+05:30` timestamps switches the target version correctly; imported data survives a reload.
 - **UI (headless Chrome, desktop and 390 px phone, light and dark):** every tab renders without errors; as-of changes; data edit → spend recomputed → undo; target edit; task create → survives reload; db writes; CSV export; no horizontal overflow on phones.
 - **AI plumbing (mocked model):** tools execute against live data, results feed the answer, “Show working” lists the calls, a drafted task is confirmed into the board; every tool smoke-tested (other dates, first-touch attribution, weekly series, period comparison, grouped queries, calculator, future-date and unknown-field errors, plan, dictionary). Standalone mode tested end to end: page → the real `api/chat.js` → a mock of Google’s API that rejects a tool step without its thought signature, as Gemini 3 does; Anthropic/Gemini translation and the endpoint’s guards tested offline.
-- **Not tested from the build environment:** a live Claude or Gemini call (no outbound access there). Run the demo workflow once after opening the link.
 
 ---
 
-## 11. Tools used
+## 10. Tools used
 
-Claude (Opus 5.5) wrote the analysis, model, product, deck and this README in a cloud workspace. Python 3 with pandas/openpyxl (data checks, reference metrics, model, Monte Carlo), Node 22 (engine tests), Playwright + Chrome (UI tests, slide previews). Hosting, per-viewer storage, AI calls and downloads use claude.ai artifact capabilities (`db`, `user`, `sample`, `downloads`); the deck uses the Slides artifact type. Reused: SheetJS 0.18.5 (Apache-2.0) for `.xlsx` parsing, unmodified; Google Fonts (Schibsted Grotesk, Inter). Everything else was written for this project. No paid tools beyond a Claude account.
+No paid tools beyond a Claude account.
 
 ---
 
-## 12. Known limitations
+## 11. Known limitations
 
-- **AI access:** on claude.ai the analyst runs on the viewer’s own Claude account and needs them signed in; viewers without write access can’t sync to the cloud (their changes stay in their browser). There is one private workspace per viewer, not a shared team board.
 - **Model assumptions:** the scale elasticity of relationship channels is the largest uncertainty and can’t be measured from 2025 (they never hit diminishing returns); audience sizes for clubs, friends and ambassador peers are planning assumptions (the data has no college field); venue capacity, stay time and scan throughput need confirming.
 - **Projection:** the run-rate projection misses the late surge (2025 added 44% of registrations in the last four weeks), so mid-campaign projections are conservative; the leading-indicator show model is calibrated on 2025 (hindsight when replaying 2025).
 - **Leading indicators** are campaign-level correlations on 7 campaigns; early weeks have small samples and threw one false alarm.
@@ -333,7 +296,7 @@ Claude (Opus 5.5) wrote the analysis, model, product, deck and this README in a 
 
 ---
 
-## 13. Sourced facts vs assumptions
+## 12. Sourced facts vs assumptions
 
 | Sourced or measured | Assumed |
 |---|---|
@@ -345,7 +308,7 @@ Claude (Opus 5.5) wrote the analysis, model, product, deck and this README in a 
 | Cochrane SMS reminder effect (RR 1.14) | Effort (person-weeks) and confidence in RICE |
 | WhatsApp India per-message rates | 2027 dates (two days, April 2027) and the 12-week window |
 
-## 14. Sources
+## 13. Sources
 
 - AISHE 2021-22 district college counts — [Careers360 (PTI)](https://news.careers360.com/up-has-highest-number-of-colleges-in-country-followed-maharashtra-karnataka-aishe-report)
 - AISHE 2023-24 Karnataka density and enrolment — [Deccan Herald](https://www.deccanherald.com/education/karnataka-continues-to-record-highest-college-density-in-india-past-5-years-aishe-report-4067791)
